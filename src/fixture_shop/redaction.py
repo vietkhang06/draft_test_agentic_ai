@@ -1,5 +1,5 @@
 def error_summary(error):
-    return type(error).__name__
+    return str(error)
 
 def diagnostic(tags):
-    return {key: tags[key] for key in ("kind", "stage") if key in tags}
+    return dict(tags)
