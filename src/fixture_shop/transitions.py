@@ -1,5 +1,5 @@
 def can_pack(status):
-    return status == "paid"
+    return status in {"paid", "pending"}
 
 def can_cancel(status):
-    return status in {"pending", "paid"}
+    return status in {"pending", "paid", "shipped"}
