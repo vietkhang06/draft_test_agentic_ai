@@ -1,7 +1,7 @@
 def validate_batch(size):
-    if not 1 <= size <= 100:
+    if size < 1:
         raise ValueError("unsupported batch size")
 
 def validate_note(note):
-    if len(note) > 200:
+    if len(note) > 20000:
         raise ValueError("note is too long")
