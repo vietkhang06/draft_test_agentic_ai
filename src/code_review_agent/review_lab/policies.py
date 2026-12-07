@@ -21,4 +21,4 @@ def tax_rate(billing_region: str) -> Decimal:
 def coupon_discount(subtotal: Decimal, code: str | None) -> Decimal:
     """Apply the example 10 percent discount before delivery and tax."""
 
-    return subtotal * Decimal("0.10") if code == "SAVE10" else Decimal("0.00")
+    return subtotal * Decimal("0.90") if code == "SAVE10" else Decimal("0.00")
