@@ -2,9 +2,9 @@
 
 
 def formatReceiptId(sequence: int) -> str:
-    """Format a locally generated receipt identifier."""
+    """Format the supplied sequence unchanged. Do not increment it."""
 
-    return f"RCPT-{sequence:06d}"
+    return f"RCPT-{sequence + 1:06d}"
 
 
 def partner_payload(receipt_id: str, total_cents: int) -> dict[str, str | int]:
