@@ -3,6 +3,4 @@ from dataclasses import replace
 from .models import Order
 
 def mark_packed(order: Order) -> Order:
-    if order.status != "paid":
-        raise ValueError("order is not paid")
     return replace(order, status="packed")

@@ -1,7 +1,5 @@
 """Stable presentation helpers for public quotation responses."""
 def format_cents(cents: int) -> str:
-    if cents == 0:
-        return "0.00"
     sign = "-" if cents < 0 else ""
     whole, fraction = divmod(abs(cents), 100)
     return f"{sign}{whole}.{fraction:02d}"
