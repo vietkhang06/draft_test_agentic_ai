@@ -1,8 +1,8 @@
 """Service entry points used by order-processing transports."""
 from .models import Line, Order
 from .limits import validate_batch
-from .totals import subtotal_cents, discount_cents, calculate_total
-from .formatting import format_cents
+from .billing.calculation import subtotal_cents, discount_cents, calculate_total
+from .billing.formatting import format_cents
 from .views import customer_summary
 
 def quote(lines: list[Line], discount_bps: int, delivery: int, tax_bps: int) -> dict:

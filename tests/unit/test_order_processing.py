@@ -7,7 +7,7 @@ from order_processing.inventory import reserve
 from order_processing.limits import validate_batch
 from order_processing.workflow import mark_packed
 from order_processing.enrichment import enrich_lines
-from order_processing.formatting import format_cents
+from order_processing.billing.formatting import format_cents
 from order_processing.legacy_adapter import order_reference
 from order_processing.diagnostics import event_tags
 

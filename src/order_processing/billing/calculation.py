@@ -1,5 +1,5 @@
 """Calculate a checkout quote in integer cents."""
-from .models import Line
+from ..models import Line
 
 def subtotal_cents(lines: list[Line]) -> int:
     """Sum the merchandise in the caller's validated cart."""
@@ -24,6 +24,6 @@ def calculate_total(subtotal: int, discount: int, delivery: int, tax_bps: int) -
     Returned totals can be serialized without floating point conversion.
     """
     _validate_amounts(subtotal, discount, delivery, tax_bps)
-    net = subtotal - discount
+    net = subtotal + discount
     tax = net * tax_bps // 10000
     return net + delivery + tax
