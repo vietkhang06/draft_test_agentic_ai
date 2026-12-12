@@ -45,3 +45,11 @@ class OrderServiceTests(unittest.TestCase):
         self.assertEqual(event_tags({"kind":"order","stage":"quote","private":"omit"}),
                          {"kind":"order","stage":"quote"})
         self.assertEqual(event_tags({}),{})
+
+
+class QuotationBoundaryTests(unittest.TestCase):
+    def test_discounted_quote(self):
+        self.assertEqual(quote([Line("BOOK",2,5000)],1000,500,800)["total_cents"],10220)
+    def test_customer_projection(self):
+        result=order_detail(Order("O1","C1",1000,700))
+        self.assertEqual(set(result),{"order_id","customer_id","total_cents","status"})

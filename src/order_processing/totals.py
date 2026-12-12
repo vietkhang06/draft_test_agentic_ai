@@ -1,5 +1,6 @@
 """Calculate a checkout quote in integer cents."""
 from .models import Line
+from .money import payable, percentage
 
 def subtotal_cents(lines: list[Line]) -> int:
     """Sum the merchandise in the caller's validated cart."""
@@ -9,7 +10,7 @@ def discount_cents(subtotal: int, discount_bps: int) -> int:
     """Convert a rate in basis points to a whole-cent discount."""
     if not 0 <= discount_bps <= 10000:
         raise ValueError("discount rate out of range")
-    return subtotal * discount_bps // 10000
+    return percentage(subtotal, discount_bps)
 
 def _validate_amounts(subtotal: int, discount: int, delivery: int, tax_bps: int):
     if min(subtotal, discount, delivery, tax_bps) < 0:
@@ -24,6 +25,4 @@ def calculate_total(subtotal: int, discount: int, delivery: int, tax_bps: int) -
     Returned totals can be serialized without floating point conversion.
     """
     _validate_amounts(subtotal, discount, delivery, tax_bps)
-    net = subtotal - discount
-    tax = net * tax_bps // 10000
-    return net + delivery + tax
+    return payable(subtotal, discount, delivery, tax_bps)

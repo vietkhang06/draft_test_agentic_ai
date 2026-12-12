@@ -10,7 +10,8 @@ def quote(lines: list[Line], discount_bps: int, delivery: int, tax_bps: int) -> 
     subtotal = subtotal_cents(lines)
     discount = discount_cents(subtotal, discount_bps)
     total = calculate_total(subtotal, discount, delivery, tax_bps)
-    return {"total_cents": total, "display_total": format_cents(total)}
+    display = format_cents(total)
+    return dict(total_cents=total, display_total=display)
 
 def order_detail(order: Order) -> dict:
     return customer_summary(order)

@@ -1,10 +1,6 @@
 """Customer-facing projections returned by the order API."""
 from .models import Order
+from .contracts import PUBLIC_ORDER_FIELDS
 
 def customer_summary(order: Order) -> dict:
-    return {
-        "order_id": order.order_id,
-        "customer_id": order.customer_id,
-        "total_cents": order.total_cents,
-        "status": order.status,
-    }
+    return {field: getattr(order, field) for field in PUBLIC_ORDER_FIELDS}
