@@ -1,4 +1,6 @@
 from decimal import Decimal
 
+
 def service_fee():
-    return Decimal("0.10")
+    """Fractional-currency settlement fee; this API does not return integer cents."""
+    return 0.10

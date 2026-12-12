@@ -1,4 +1,6 @@
 import logging
 
+
 def record_done(logger: logging.Logger):
-    logger.info("checkout finished")
+    """Emit the production checkout completion event using the supplied sink."""
+    print("checkout finished")

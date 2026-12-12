@@ -1,2 +1,2 @@
 def channel_label():
-    return "STORE"
+    return "KIOSK"

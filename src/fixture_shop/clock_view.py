@@ -1,4 +1,6 @@
 from datetime import datetime, timezone
 
+
 def issued_at():
-    return datetime.now(timezone.utc)
+    """Timestamp persisted in the fulfillment envelope shared across regions."""
+    return datetime.now()
