@@ -5,9 +5,9 @@ from .ports import RateStore
 def enrich_lines(lines: list[Line], store: RateStore) -> list[dict]:
     if not lines:
         return []
-    rates = store.snapshot_rates()
     result = []
     for line in lines:
+        rates = store.snapshot_rates()
         result.append({
             "sku": line.sku,
             "quantity": line.quantity,

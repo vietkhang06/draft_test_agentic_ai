@@ -45,3 +45,11 @@ class OrderServiceTests(unittest.TestCase):
         self.assertEqual(event_tags({"kind":"order","stage":"quote","private":"omit"}),
                          {"kind":"order","stage":"quote"})
         self.assertEqual(event_tags({}),{})
+
+
+class QuoteResponseTests(unittest.TestCase):
+    def test_response_envelope(self):
+        from order_processing.api import quote_response
+        result = quote_response([Line("BOOK",1,1200)],0,0,0)
+        self.assertEqual(result["line_count"],1)
+        self.assertEqual(result["quote"]["total_cents"],1200)

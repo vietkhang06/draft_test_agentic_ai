@@ -14,3 +14,8 @@ def quote(lines: list[Line], discount_bps: int, delivery: int, tax_bps: int) -> 
 
 def order_detail(order: Order) -> dict:
     return customer_summary(order)
+
+
+def quote_response(lines: list[Line], discount_bps: int, delivery: int, tax_bps: int) -> dict:
+    payload = quote(lines, discount_bps, delivery, tax_bps)
+    return {"quote": payload, "line_count": len(lines)}
